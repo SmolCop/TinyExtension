@@ -62,10 +62,14 @@ if (window.__5e2owl_obr_injected) {
 
         // Dispatch Beyond20_Roll CustomEvent on document for the Owl20 extension to capture
         // Important: Owl20 expects event.detail to be an array: [rollData]
+        const payload = [rollData];
+        const detail = typeof cloneInto === 'function'
+          ? cloneInto(payload, document.defaultView)
+          : payload;
         const customEvent = new CustomEvent('Beyond20_Roll', {
           bubbles: true,
           composed: true,
-          detail: [rollData]
+          detail: detail
         });
 
         document.dispatchEvent(customEvent);

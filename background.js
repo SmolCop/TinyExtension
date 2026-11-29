@@ -222,6 +222,24 @@ function syncCustomMirrorsOnStartup() {
   });
 }
 
+function isStandardRoll(title) {
+  const clean = String(title || '').trim();
+  if (!clean) return false;
+
+  const ABILITY_PATTERN = '(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|Str|Dex|Con|Int|Wis|Cha)';
+  const SKILL_PATTERN = '(?:Acrobatics|Animal Handling|Arcana|Athletics|Deception|History|Insight|Intimidation|Investigation|Medicine|Nature|Perception|Performance|Persuasion|Religion|Sleight of Hand|Stealth|Survival)';
+
+  const initiativeRe = /^Initiative$/i;
+  const saveRe = new RegExp(`^${ABILITY_PATTERN}\\s+(?:Save|Saving Throw)$`, 'i');
+  const abilityCheckRe = new RegExp(`^${ABILITY_PATTERN}(?:\\s+Check)?$`, 'i');
+  const skillRe = new RegExp(`^${SKILL_PATTERN}(?:\\s+Check)?$`, 'i');
+
+  return initiativeRe.test(clean) ||
+    saveRe.test(clean) ||
+    abilityCheckRe.test(clean) ||
+    skillRe.test(clean);
+}
+
 /**
  * Determine a clean generic label for a roll when showActionName is false:
  * - Recharge rolls -> "Recharge"
@@ -362,7 +380,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         rollPayload.character = 'DM';
       }
 
-      if (!settings.showActionName && !rollPayload.isCondition) {
+      if (!settings.showActionName && !rollPayload.isCondition && !isStandardRoll(rollPayload.title)) {
         const genericTitle = getGenericActionName(rollPayload);
         log(`Masking action name "${rollPayload.title}" -> "${genericTitle}".`);
         rollPayload.title = genericTitle;

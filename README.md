@@ -36,3 +36,11 @@ There are 4 main helpers working behind the scenes:
 2. Turn ON **Developer mode**.
 3. Click **Load unpacked**.
 4. Select the extracted extension folder—and you're ready to roll!
+
+
+### Installing on Firefox (Signed `.xpi`)
+1. Download the latest `.xpi` file from the [Releases](../../releases) page.
+2. Open Firefox and **drag and drop** the `.xpi` file directly into the browser window (or go to `about:addons` → gear icon → **Install Add-on From File**).
+3. Click **Add** when prompted.
+4. **Important (First-Time Setup):** Open `about:addons` → **Extensions** → **Tiny Extension** → **Permissions** tab, and make sure site access is toggled **ON** for `5e.tools` and `owlbear.rodeo`.
+5. Refresh your 5etools and Owlbear Rodeo tabs—you're good to go.

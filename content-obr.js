@@ -138,13 +138,13 @@ function formatBeyond20Roll(roll) {
     parts: (roll && Array.isArray(roll.parts) && roll.parts.length > 0) ? roll.parts : undefined,
     dice_rolls: (roll && roll.diceRolls && roll.diceRolls.length > 0)
       ? roll.diceRolls.map(d => ({
-          die: 20,
-          roll: d.dieVal,
-          total: d.totalVal,
-          discarded: Boolean(d.isDiscarded),
-          critical: Boolean(d.isCrit),
-          critical_failure: Boolean(d.isFumble)
-        }))
+        die: 20,
+        roll: d.dieVal,
+        total: d.totalVal,
+        discarded: Boolean(d.isDiscarded),
+        critical: Boolean(d.isCrit),
+        critical_failure: Boolean(d.isFumble)
+      }))
       : undefined
   };
 
@@ -260,9 +260,9 @@ function buildTooltipBox(visibleHtml, formula, breakdown, inline = false, parts 
   return `<div class="beyond20-tooltip"${inlineStyle}>` +
     visibleHtml +
     `<div class="beyond20-tooltip-content">` +
-      `<div class="dice-roll">${formulaHtml}${bodyHtml}</div>` +
+    `<div class="dice-roll">${formulaHtml}${bodyHtml}</div>` +
     `</div>` +
-  `</div>`;
+    `</div>`;
 }
 
 /**
@@ -304,7 +304,7 @@ function buildBeyond20Html(roll) {
     `<div style="height:8px;width:76%;border-radius:2px;background:rgba(20,20,24,0.85);"></div>` +
     `<div style="height:8px;width:54%;border-radius:2px;background:rgba(20,20,24,0.85);"></div>` +
     `<span style="margin-top:2px;font-family:monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;opacity:0.65;">REDACTED</span>` +
-  `</div>`;
+    `</div>`;
   const descriptionHtml = isRedacted
     ? redactedHtml
     : ((description || metaTableHtml)
@@ -315,10 +315,10 @@ function buildBeyond20Html(roll) {
     const condTitle = (roll && roll.title) ? String(roll.title) : 'Condition';
     return `<div class="beyond20-message">` +
       `<div class="beyond20-header">` +
-        `<span class="beyond20-title">${escapeHtml(condTitle)}</span>` +
+      `<span class="beyond20-title">${escapeHtml(condTitle)}</span>` +
       `</div>` +
       descriptionHtml +
-    `</div>`;
+      `</div>`;
   }
 
   let titleSuffix = '';
@@ -343,12 +343,12 @@ function buildBeyond20Html(roll) {
     const diceRolls = (roll && roll.diceRolls && roll.diceRolls.length > 0)
       ? roll.diceRolls
       : [{
-          dieVal: total,
-          totalVal: total,
-          isDiscarded: false,
-          isCrit: isCrit,
-          isFumble: isFumble
-        }];
+        dieVal: total,
+        totalVal: total,
+        isDiscarded: false,
+        isCrit: isCrit,
+        isFumble: isFumble
+      }];
 
     diceRolls.forEach((die) => {
       let detailClasses = [];
@@ -380,11 +380,11 @@ function buildBeyond20Html(roll) {
       const cellClass = isRecharge ? 'beyond20-roll-die-result' : 'beyond20-roll-cell';
       cellsHtml += `<div class="${cellClass}">` +
         buildTooltipBox(dieValueSpan, formula, dieTooltipBreakdown, false, roll && roll.parts) +
-      `</div>`;
+        `</div>`;
     });
 
     rollBodyHtml = `<div class="beyond20-roll-cells">` +
-        cellsHtml +
+      cellsHtml +
       `</div>`;
 
     // Append combined auto-rolled damage(s) underneath as unboxed inline text with hover tooltips
@@ -404,12 +404,12 @@ function buildBeyond20Html(roll) {
 
   return `<div class="beyond20-message">` +
     `<div class="beyond20-header">` +
-      headerInnerHtml +
+    headerInnerHtml +
     `</div>` +
     `<div class="beyond20-roll-result">` +
-      rollBodyHtml +
+    rollBodyHtml +
     `</div>` +
-  `</div>`;
+    `</div>`;
 }
 
 function escapeHtml(str) {
